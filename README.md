@@ -1,5 +1,5 @@
 # PrimaryCareClinicFinder
-PrimaryCareClinicFinder is an R-based workflow for developing and validating a regional database of primary care clinic locations in British Columbia, Canada.
+PrimaryCareClinicFinder is an R-based workflow for developing and validating a regional database of primary care clinic locations using addresses from physician registry data.
 
 The workflow combines physician registry data, geocoding, spatial data integration, deterministic classification, and large language model (LLM)-assisted classification to identify and characterize community-based primary care clinic locations.
 
@@ -31,10 +31,14 @@ R version 4.3.1 or higher
 
 ## R packages
 
-- ggplot2
-- dplyr
-- sf
-- ellmer
+- tidyverse: For data manipulation, cleaning, and visualization
+- sf: For working with spatial data and performing geographic operations
+- here: For managing project file paths
+- XLConnect: For importing Excel files
+- httr2: For making API requests
+- glue: For creating and formatting text strings
+- igraph: For network analysis
+- ellmer: For interacting with large language models
 
 ## Data sources
 
@@ -49,42 +53,58 @@ The workflow integrates information from multiple data sources:
 
 ## Workflow
 
-The analysis consists of six main steps:
+The workflow consists of nine scripts:
 
 1. Preprocess physician registry data
 
     1_preprocessing_registry_data.R
 
-    Cleans and prepares physician registry data for subsequent analysis, including extracting and standardizing practice location information.
+    Cleans and prepares physician registry data for subsequent analysis, including extracting and standardizing family physician-reported addresses.
 
 3. Geocode practice addresses
 
     2_geocoding_addresses.R
 
-    Converts practice addresses into geographic coordinates (latitude and longitude) and prepares the locations for spatial analysis.
+    Converts addresses into geographic coordinates (latitude and longitude) and prepares the addresses for spatial analysis.
 
 3. Calculate the number of physicians per location
 
-    3_calculating_num_physicians.R
+    3_unique_addresses_and_num_physicians.R
 
-    Identifies unique practice locations and calculates the number of physicians associated with each location.
+    Identifies unique address locations and calculates the number of physicians associated with each location.
 
 4. Spatially join facility information
 
     4_spatial_joining_facilities.R
 
-    Integrates external facility datasets with physician practice locations using geographic information to identify locations corresponding to hospitals, long-term care homes, walk-in clinics, UPCCs, and correctional         facilities.
+    Integrates external facility datasets with address locations using geographic information to identify locations corresponding to hospitals, long-term care homes, walk-in clinics, UPCCs, and correctional facilities.
 
 5. Deterministic facility classification
 
-    5_deterministic_classification.R
+    5_deterministic_keyword_classification.R
 
-    Applies predefined rules to classify practice locations using available registry and facility information. Locations that can be confidently identified using deterministic rules are classified before LLM-assisted          classification.
+    Applies predefined rules to classify address locations using available registry and facility information. Locations that can be confidently identified using deterministic rules are classified before LLM-assisted classification.
 
-6. LLM-assisted classification
+6. Tavily search API
 
-    6_llm_classification.R
+   6_tavily_search_evidence.r
 
-    Uses a large language model to classify remaining unknown practice locations into predefined facility types. The model considers information such as the practice address, physician title, department, number of             physicians, and publicly available contextual knowledge.
+   Retrieves supporting web information for the LLM-assisted classification. The information is stored as a column in a dataframe.
 
-    LLM classifications include a confidence level and rationale to support subsequent manual validation.
+7. LLM-assisted classification
+
+   7_classify_using_llms.r
+
+   Uses a large language model to classify remaining unknown practice locations into predefined facility types. The model considers information such as the practice address, physician title, department, number of physicians, and publicly available contextual knowledge. LLM classifications include a confidence level and rationale to support subsequent manual validation.
+
+8. Evaluating the LLM classifications
+
+   8_llm_evaluation_metrics.r
+
+   Compares the LLM classifications against human reviewed classifications and calculates relevant metrics, including accuracy, precision, recall, and F1-score.
+
+9. Final primary care clinic list set up
+
+    final_list.r
+
+   Sets up the final primary care clinic list to include all the relevant columns and save as CSV. 
