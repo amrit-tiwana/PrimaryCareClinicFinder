@@ -1,7 +1,8 @@
 # PrimaryCareClinicFinder
-PrimaryCareClinicFinder is an R-based workflow for developing and validating a regional database of primary care clinic locations using addresses from physician registry data.
 
-The workflow combines physician registry data, geocoding, spatial data integration, deterministic classification, and large language model (LLM)-assisted classification to identify and characterize community-based primary care clinic locations.
+PrimaryCareClinicFinder is an R-based workflow for developing and evaluating a regional inventory of primary care clinic locations using family physician addresses reported in physician registry data.
+
+The workflow combines physician registry data, geocoding, spatial data integration, deterministic keyword classification, and large language model (LLM)-assisted classification to identify and characterize community-based primary care clinic locations.
 
 The final dataset includes:
 
@@ -18,9 +19,11 @@ The final dataset includes:
 - CHSA identifier
 
 ## Authors:
+
 Amrit Tiwana<sup>1,2</sup>, Rita K. McCracken<sup>1</sup>
 
 ## Author affiliations:
+
 1. Stephens Family School of Medicine, Simon Fraser University, 13450 – 102 Avenue, Surrey, BC, V3T 0A3, Canada
 
 2. School of Community and Regional Planning, University of British Columbia, 433 – 6333 Memorial Road, Vancouver, BC, V6T 1Z2, Canada 
